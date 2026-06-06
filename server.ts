@@ -1,15 +1,24 @@
 // server.ts
 import { spawn } from "bun";
 
-console.log(" Iniciando la Terminal Cuantitativa desde Bun...");
+console.log("Iniciando Terminal Cuantitativa...");
 
-// Levantamos el proceso de Streamlit a través de Bun
-const process = spawn(["streamlit", "run", "app.py"], {
-  stdout: "inherit", // Muestra los logs de Streamlit en la consola de Bun
+// 1. Levantamos el Backend (FastAPI)
+// Asegúrate de tener uvicorn instalado: pip install uvicorn fastapi
+const apiProcess = spawn(["python3", "-m", "uvicorn", "main:app", "--port", "8000", "--reload"], {
+  stdout: "inherit",
   stderr: "inherit",
 });
 
-// Monitoreamos si el proceso se cierra
-process.exited.then((code) => {
-  console.log(`\n  El servidor de Streamlit se detuvo con el código: ${code}`);
+// 2. Levantamos el Frontend (Streamlit)
+const uiProcess = spawn(["streamlit", "run", "app.py"], {
+  stdout: "inherit",
+  stderr: "inherit",
+});
+
+// Monitoreo
+process.on("SIGINT", () => {
+  apiProcess.kill();
+  uiProcess.kill();
+  process.exit();
 });

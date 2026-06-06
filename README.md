@@ -1,19 +1,3 @@
-# app-opciones-bun
-
-To install dependencies:
-
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.14. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
-
 # Terminal Quant Avanzada: Opciones y Finanzas Cuánticas
 
 Este proyecto es una plataforma profesional de análisis de opciones financieras y modelos cuantitativos de grado institucional. Cuenta con una arquitectura desacoplada y escalable que separa completamente la interfaz de usuario (Frontend) del motor de cálculo pesado (Backend), permitiendo una alta concurrencia, tolerancia a fallos y optimización de cómputo distribuidor.
